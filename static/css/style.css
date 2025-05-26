@@ -1,0 +1,259 @@
+/* Custom styles for Smart Driving License Service - Black and White Theme */
+
+:root {
+    --primary-color: #000000;
+    --secondary-color: #ffffff;
+    --accent-color: #333333;
+    --light-accent: #f8f9fa;
+    --border-color: #dddddd;
+    --text-dark: #000000;
+    --text-light: #ffffff;
+}
+
+/* Global styles */
+body {
+    color: var(--text-dark);
+    background-color: var(--secondary-color);
+}
+
+a {
+    color: var(--primary-color);
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+/* Button styles */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--secondary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+}
+
+.btn-secondary, .btn-success, .btn-info, .btn-warning, .btn-danger {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--secondary-color);
+}
+
+.btn-outline-secondary, .btn-outline-success, .btn-outline-info, .btn-outline-warning, .btn-outline-danger {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-secondary:hover, .btn-outline-success:hover, .btn-outline-info:hover, .btn-outline-warning:hover, .btn-outline-danger:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+}
+
+/* Card styles */
+.card {
+    border-color: var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-header {
+    background-color: var(--primary-color) !important;
+    color: var(--secondary-color) !important;
+    border-bottom-width: 2px;
+}
+
+.card-footer {
+    background-color: var(--light-accent);
+    border-top-width: 2px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Alert styles */
+.alert {
+    border: 1px solid var(--border-color);
+}
+
+.alert-primary, .alert-success, .alert-info, .alert-warning, .alert-danger, .alert-secondary {
+    background-color: var(--light-accent);
+    color: var(--text-dark);
+    border-color: var(--primary-color);
+}
+
+/* Badge styles */
+.badge {
+    font-weight: 500;
+    padding: 0.5em 0.8em;
+    background-color: var(--primary-color) !important;
+    color: var(--secondary-color) !important;
+}
+
+/* Jumbotron styling */
+.jumbotron {
+    background-color: var(--primary-color) !important;
+    color: var(--secondary-color) !important;
+}
+
+/* Utility classes for positioning */
+.start-33 {
+    left: 33% !important;
+}
+
+.start-66 {
+    left: 66% !important;
+}
+
+/* Progress bar styling */
+.progress {
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    background-color: var(--primary-color);
+}
+
+.progress-bar-animated {
+    animation: progress-bar-stripes 1s linear infinite;
+}
+
+/* Chatbot styling */
+.message {
+    margin-bottom: 15px;
+    max-width: 80%;
+    clear: both;
+}
+
+.message p {
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin: 0;
+}
+
+.message.bot {
+    float: left;
+}
+
+.message.bot p {
+    background-color: #f8f9fa;
+    border: 1px solid #000000;
+    color: #000000;
+}
+
+.message.user {
+    float: right;
+    text-align: right;
+}
+
+.message.user p {
+    background-color: #000000;
+    border: 1px solid #000000;
+    color: #ffffff;
+}
+
+.quick-responses {
+    clear: both;
+    padding-top: 15px;
+}
+
+.typing-indicator {
+    display: inline-block;
+}
+
+.typing-indicator span {
+    opacity: 0.4;
+    animation: typingAnimation 1s infinite;
+    display: inline-block;
+}
+
+.typing-indicator span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typingAnimation {
+    0% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.4;
+    }
+}
+
+/* Form validation styling */
+.required label::after {
+    content: ' *';
+    color: #000000;
+}
+
+/* Map container styling */
+#mapid {
+    border-radius: 0.375rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
+}
+
+/* Icon styling */
+.fas, .far, .fal, .fab {
+    color: inherit;
+}
+
+/* Table styling */
+.table {
+    color: var(--text-dark);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Navbar styling */
+.navbar-dark {
+    background-color: var(--primary-color) !important;
+}
+
+/* Make divs with .clearfix clear the float */
+.clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+/* Responsive improvements for small screens */
+@media (max-width: 576px) {
+    .message {
+        max-width: 90%;
+    }
+    
+    #chatbot-widget {
+        width: 280px !important;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+}

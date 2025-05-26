@@ -1,0 +1,402 @@
+{% extends "admin/layout.html" %}
+
+{% block admin_title %} Dashboard{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white">
+        <h4 class="mb-0"><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</h4>
+    </div>
+    <div class="card-body">
+        <h5 class="mb-3">Application Statistics</h5>
+        <div class="row g-4 mb-4">
+            <div class="col-md-4 col-sm-6">
+                <div class="card bg-warning text-dark h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Pending</h6>
+                                <h2 class="mb-0 mt-2">{{ status_counts.Pending }}</h2>
+                            </div>
+                            <div>
+                                <i class="fas fa-clock fa-3x opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="card bg-info text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Verified</h6>
+                                <h2 class="mb-0 mt-2">{{ status_counts.Verified }}</h2>
+                            </div>
+                            <div>
+                                <i class="fas fa-check-circle fa-3x opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="card bg-success text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Approved</h6>
+                                <h2 class="mb-0 mt-2">{{ status_counts.Approved }}</h2>
+                            </div>
+                            <div>
+                                <i class="fas fa-thumbs-up fa-3x opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="card bg-danger text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Rejected</h6>
+                                <h2 class="mb-0 mt-2">{{ status_counts.Rejected }}</h2>
+                            </div>
+                            <div>
+                                <i class="fas fa-times-circle fa-3x opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="card bg-primary text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Issued</h6>
+                                <h2 class="mb-0 mt-2">{{ status_counts.Issued }}</h2>
+                            </div>
+                            <div>
+                                <i class="fas fa-id-card fa-3x opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="card bg-secondary text-white h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Total</h6>
+                                <h2 class="mb-0 mt-2">{{ status_counts.Pending + status_counts.Verified + status_counts.Approved + status_counts.Rejected + status_counts.Issued }}</h2>
+                            </div>
+                            <div>
+                                <i class="fas fa-clipboard-list fa-3x opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Applications by Type</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container" style="height: 250px;">
+                            <canvas id="applicationsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Pending Tasks</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            {% if status_counts.Pending > 0 %}
+                            <a href="{{ url_for('admin_learning_license', status='Pending') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-graduation-cap me-2"></i>Pending Learning Licenses
+                                </div>
+                                <span class="badge bg-warning text-dark rounded-pill">{{ learning_license_pending }}</span>
+                            </a>
+                            {% endif %}
+                            
+                            {% if status_counts.Verified > 0 %}
+                            <a href="{{ url_for('admin_driving_license', status='Verified') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-id-card me-2"></i>Verify Driving License Tests
+                                </div>
+                                <span class="badge bg-info rounded-pill">{{ driving_license_pending }}</span>
+                            </a>
+                            {% endif %}
+                            
+                            {% if renewal_pending > 0 %}
+                            <a href="{{ url_for('admin_renewal', status='Pending') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-sync me-2"></i>Pending Renewals
+                                </div>
+                                <span class="badge bg-warning text-dark rounded-pill">{{ renewal_pending }}</span>
+                            </a>
+                            {% endif %}
+                            
+                            {% if change_details_pending > 0 %}
+                            <a href="{{ url_for('admin_change_details', status='Pending') }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-edit me-2"></i>Pending Change Requests
+                                </div>
+                                <span class="badge bg-warning text-dark rounded-pill">{{ change_details_pending }}</span>
+                            </a>
+                            {% endif %}
+
+                            {% if status_counts.Pending == 0 and status_counts.Verified == 0 and renewal_pending == 0 and change_details_pending == 0 %}
+                            <div class="list-group-item text-center">
+                                <i class="fas fa-check-circle text-success me-2"></i>No pending tasks at the moment.
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="mb-3">Recent Applications</h5>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Type</th>
+                        <th>Applicant</th>
+                        <th>Submission Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in recent_applications %}
+                    <tr>
+                        <td>{{ application.application_id }}</td>
+                        <td>{{ application.application_type }}</td>
+                        <td>{{ application.user.first_name }} {{ application.user.last_name }}</td>
+                        <td>{{ application.created_at.strftime('%d-%m-%Y') }}</td>
+                        <td>
+                            {% if application.status == 'Pending' %}
+                            <span class="badge bg-warning text-dark">{{ application.status }}</span>
+                            {% elif application.status == 'Verified' %}
+                            <span class="badge bg-info">{{ application.status }}</span>
+                            {% elif application.status == 'Approved' %}
+                            <span class="badge bg-success">{{ application.status }}</span>
+                            {% elif application.status == 'Rejected' %}
+                            <span class="badge bg-danger">{{ application.status }}</span>
+                            {% elif application.status == 'Issued' %}
+                            <span class="badge bg-primary">{{ application.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#applicationModal{{ application.id }}">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+
+                    <!-- Application Modal -->
+                    <div class="modal fade" id="applicationModal{{ application.id }}" tabindex="-1" aria-labelledby="applicationModalLabel{{ application.id }}" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="applicationModalLabel{{ application.id }}">Application Details - {{ application.application_id }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h6>Application Information</h6>
+                                            <table class="table table-bordered">
+                                                <tr>
+                                                    <th style="width: 40%">Application ID</th>
+                                                    <td>{{ application.application_id }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>Type</th>
+                                                    <td>{{ application.application_type }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>Status</th>
+                                                    <td>{{ application.status }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>Submitted On</th>
+                                                    <td>{{ application.created_at.strftime('%d-%m-%Y %H:%M') }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>Last Updated</th>
+                                                    <td>{{ application.updated_at.strftime('%d-%m-%Y %H:%M') }}</td>
+                                                </tr>
+                                                {% if application.rejected_reason %}
+                                                <tr>
+                                                    <th>Rejection Reason</th>
+                                                    <td>{{ application.rejected_reason }}</td>
+                                                </tr>
+                                                {% endif %}
+                                            </table>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6>Applicant Information</h6>
+                                            <table class="table table-bordered">
+                                                <tr>
+                                                    <th style="width: 40%">Name</th>
+                                                    <td>{{ application.user.first_name }} {{ application.user.last_name }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>Email</th>
+                                                    <td>{{ application.user.email }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>Phone</th>
+                                                    <td>{{ application.user.mobile }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>Address</th>
+                                                    <td>{{ application.user.address }}, {{ application.user.city }}, {{ application.user.state }} - {{ application.user.pincode }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>DOB</th>
+                                                    <td>{{ application.user.dob.strftime('%d-%m-%Y') }}</td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    {% if application.documents %}
+                                    <div class="mt-3">
+                                        <h6>Uploaded Documents</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Document Type</th>
+                                                        <th>Filename</th>
+                                                        <th>Uploaded On</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {% for document in application.documents %}
+                                                    <tr>
+                                                        <td>{{ document.document_type }}</td>
+                                                        <td>{{ document.filename }}</td>
+                                                        <td>{{ document.uploaded_at.strftime('%d-%m-%Y %H:%M') }}</td>
+                                                        <td>
+                                                            <button class="btn btn-sm btn-primary">
+                                                                <i class="fas fa-eye"></i> View
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                    {% endfor %}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+
+                                    {% if application.status in ['Pending', 'Verified'] %}
+                                    <div class="mt-4">
+                                        <h6>Take Action</h6>
+                                        <form method="POST" action="{{ url_for('application_action', id=application.id) }}">
+                                            {{ action_form.hidden_tag() }}
+                                            {{ action_form.application_id(value=application.id) }}
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label for="action" class="form-label">{{ action_form.action.label }}</label>
+                                                    {{ action_form.action(class="form-select") }}
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <label for="reason" class="form-label">{{ action_form.reason.label }}</label>
+                                                    {{ action_form.reason(class="form-control", rows=2) }}
+                                                    {% if action_form.reason.errors %}
+                                                    <div class="invalid-feedback d-block">
+                                                        {% for error in action_form.reason.errors %}
+                                                        <span>{{ error }}</span>
+                                                        {% endfor %}
+                                                    </div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <div class="mt-3">
+                                                {{ action_form.submit(class="btn btn-primary") }}
+                                            </div>
+                                        </form>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js for dashboard charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Applications by type chart
+    var applicationCtx = document.getElementById('applicationsChart').getContext('2d');
+    var applicationData = {
+        labels: ['Learning License', 'Driving License', 'Renewal', 'Change Details'],
+        datasets: [{
+            label: 'Applications by Type',
+            data: [
+                {{ learning_license_count }}, 
+                {{ driving_license_count }}, 
+                {{ renewal_count }}, 
+                {{ change_details_count }}
+            ],
+            backgroundColor: [
+                'rgba(255, 193, 7, 0.8)',
+                'rgba(13, 110, 253, 0.8)',
+                'rgba(0, 192, 145, 0.8)',
+                'rgba(220, 53, 69, 0.8)'
+            ],
+            borderColor: [
+                'rgb(255, 193, 7)',
+                'rgb(13, 110, 253)',
+                'rgb(0, 192, 145)',
+                'rgb(220, 53, 69)'
+            ],
+            borderWidth: 1
+        }]
+    };
+
+    new Chart(applicationCtx, {
+        type: 'doughnut',
+        data: applicationData,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,485 @@
+{% extends "layout.html" %}
+
+{% block title %} - Learning License Application{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="fas fa-book-reader me-2"></i>Learning License Application</h4>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i> Please fill out all the details carefully. Your license details will be based on this information.
+        </div>
+        
+        <div class="progress mb-4">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">Step 1 of 3: Application Form</div>
+        </div>
+        
+        <form method="POST" action="" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            
+            <!-- Personal Information Section -->
+            <h5 class="mb-3 border-bottom pb-2"><i class="fas fa-user me-2"></i>Personal Information</h5>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="first_name" class="form-label">{{ form.first_name.label }}</label>
+                    {{ form.first_name(class="form-control", id="first_name", placeholder="Enter your first name") }}
+                    {% if form.first_name.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.first_name.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label for="last_name" class="form-label">{{ form.last_name.label }}</label>
+                    {{ form.last_name(class="form-control", id="last_name", placeholder="Enter your last name") }}
+                    {% if form.last_name.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.last_name.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="father_name" class="form-label">{{ form.father_name.label }}</label>
+                    {{ form.father_name(class="form-control", id="father_name", placeholder="Enter your father's name") }}
+                    {% if form.father_name.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.father_name.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label for="mother_name" class="form-label">{{ form.mother_name.label }}</label>
+                    {{ form.mother_name(class="form-control", id="mother_name", placeholder="Enter your mother's name") }}
+                    {% if form.mother_name.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.mother_name.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="dob" class="form-label">{{ form.dob.label }}</label>
+                    {{ form.dob(class="form-control", id="dob", type="date") }}
+                    {% if form.dob.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.dob.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label for="gender" class="form-label">{{ form.gender.label }}</label>
+                    {{ form.gender(class="form-select", id="gender") }}
+                    {% if form.gender.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.gender.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label for="place_of_birth" class="form-label">{{ form.place_of_birth.label }}</label>
+                    {{ form.place_of_birth(class="form-control", id="place_of_birth", placeholder="Enter your place of birth") }}
+                    {% if form.place_of_birth.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.place_of_birth.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="marital_status" class="form-label">{{ form.marital_status.label }}</label>
+                    {{ form.marital_status(class="form-select", id="marital_status") }}
+                    {% if form.marital_status.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.marital_status.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label for="aadhar_number" class="form-label">{{ form.aadhar_number.label }}</label>
+                    {{ form.aadhar_number(class="form-control", id="aadhar_number", placeholder="Enter 12-digit Aadhar number") }}
+                    {% if form.aadhar_number.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.aadhar_number.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Contact Information Section -->
+            <h5 class="mb-3 border-bottom pb-2 mt-4"><i class="fas fa-phone-alt me-2"></i>Contact Information</h5>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="email" class="form-label">{{ form.email.label }}</label>
+                    {{ form.email(class="form-control", id="email", placeholder="Enter your email address") }}
+                    {% if form.email.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.email.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label for="mobile" class="form-label">{{ form.mobile.label }}</label>
+                    {{ form.mobile(class="form-control", id="mobile", placeholder="Enter your mobile number") }}
+                    {% if form.mobile.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.mobile.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="emergency_contact" class="form-label">{{ form.emergency_contact.label }}</label>
+                    {{ form.emergency_contact(class="form-control", id="emergency_contact", placeholder="Enter emergency contact number") }}
+                    {% if form.emergency_contact.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.emergency_contact.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label for="emergency_contact_name" class="form-label">{{ form.emergency_contact_name.label }}</label>
+                    {{ form.emergency_contact_name(class="form-control", id="emergency_contact_name", placeholder="Enter emergency contact name") }}
+                    {% if form.emergency_contact_name.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.emergency_contact_name.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Address Information Section -->
+            <h5 class="mb-3 border-bottom pb-2 mt-4"><i class="fas fa-home me-2"></i>Address Information</h5>
+            
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <label for="address" class="form-label">{{ form.address.label }}</label>
+                    {{ form.address(class="form-control", id="address", rows="3", placeholder="Enter your permanent address") }}
+                    {% if form.address.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.address.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="city" class="form-label">{{ form.city.label }}</label>
+                    {{ form.city(class="form-control", id="city", placeholder="Enter your city") }}
+                    {% if form.city.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.city.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label for="state" class="form-label">{{ form.state.label }}</label>
+                    {{ form.state(class="form-control", id="state", placeholder="Enter your state") }}
+                    {% if form.state.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.state.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label for="pincode" class="form-label">{{ form.pincode.label }}</label>
+                    {{ form.pincode(class="form-control", id="pincode", placeholder="Enter your PIN code") }}
+                    {% if form.pincode.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.pincode.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Medical Information Section -->
+            <h5 class="mb-3 border-bottom pb-2 mt-4"><i class="fas fa-heartbeat me-2"></i>Medical Information</h5>
+            
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="blood_group" class="form-label">{{ form.blood_group.label }}</label>
+                    {{ form.blood_group(class="form-select", id="blood_group") }}
+                    {% if form.blood_group.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.blood_group.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-8">
+                    <label for="identification_mark" class="form-label">{{ form.identification_mark.label }}</label>
+                    {{ form.identification_mark(class="form-control", id="identification_mark", placeholder="Enter any visible identification mark") }}
+                    {% if form.identification_mark.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.identification_mark.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="any_disability" class="form-label">{{ form.any_disability.label }}</label>
+                    {{ form.any_disability(class="form-select", id="any_disability") }}
+                    {% if form.any_disability.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.any_disability.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label for="disability_details" class="form-label">{{ form.disability_details.label }}</label>
+                    {{ form.disability_details(class="form-control", id="disability_details", rows="2") }}
+                    {% if form.disability_details.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.disability_details.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="mb-3 form-check">
+                {{ form.medical_fitness(class="form-check-input", id="medical_fitness") }}
+                <label class="form-check-label" for="medical_fitness">{{ form.medical_fitness.label }}</label>
+                {% if form.medical_fitness.errors %}
+                <div class="invalid-feedback d-block">
+                    {% for error in form.medical_fitness.errors %}
+                    <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Citizenship Information Section -->
+            <h5 class="mb-3 border-bottom pb-2 mt-4"><i class="fas fa-flag me-2"></i>Citizenship Information</h5>
+            
+            <div class="mb-3">
+                <label for="citizenship" class="form-label">{{ form.citizenship.label }}</label>
+                {{ form.citizenship(class="form-select", id="citizenship") }}
+                {% if form.citizenship.errors %}
+                <div class="invalid-feedback d-block">
+                    {% for error in form.citizenship.errors %}
+                    <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Previous License Information Section -->
+            <h5 class="mb-3 border-bottom pb-2 mt-4"><i class="fas fa-history me-2"></i>Previous License Information</h5>
+            
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="has_previous_license" class="form-label">{{ form.has_previous_license.label }}</label>
+                    {{ form.has_previous_license(class="form-select", id="has_previous_license") }}
+                    {% if form.has_previous_license.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.has_previous_license.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label for="previous_license_number" class="form-label">{{ form.previous_license_number.label }}</label>
+                    {{ form.previous_license_number(class="form-control", id="previous_license_number") }}
+                    {% if form.previous_license_number.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.previous_license_number.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label for="previous_license_authority" class="form-label">{{ form.previous_license_authority.label }}</label>
+                    {{ form.previous_license_authority(class="form-control", id="previous_license_authority") }}
+                    {% if form.previous_license_authority.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.previous_license_authority.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Document Uploads Section -->
+            <h5 class="mb-3 border-bottom pb-2 mt-4"><i class="fas fa-upload me-2"></i>Document Uploads</h5>
+            
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="photo_id" class="form-label">{{ form.photo_id.label }}</label>
+                    {{ form.photo_id(class="form-control", id="photo_id") }}
+                    <small class="text-muted">Upload PDF or image files</small>
+                    {% if form.photo_id.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.photo_id.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label for="address_proof" class="form-label">{{ form.address_proof.label }}</label>
+                    {{ form.address_proof(class="form-control", id="address_proof") }}
+                    <small class="text-muted">Upload PDF or image files</small>
+                    {% if form.address_proof.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.address_proof.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label for="passport_photo" class="form-label">{{ form.passport_photo.label }}</label>
+                    {{ form.passport_photo(class="form-control", id="passport_photo") }}
+                    <small class="text-muted">Recent passport size photo (JPEG/PNG)</small>
+                    {% if form.passport_photo.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.passport_photo.errors %}
+                        <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Vehicle Category Section -->
+            <h5 class="mb-3 border-bottom pb-2 mt-4"><i class="fas fa-car me-2"></i>Vehicle Category</h5>
+            
+            <div class="mb-3">
+                <label for="vehicle_category" class="form-label">{{ form.vehicle_category.label }}</label>
+                {{ form.vehicle_category(class="form-select", id="vehicle_category") }}
+                {% if form.vehicle_category.errors %}
+                <div class="invalid-feedback d-block">
+                    {% for error in form.vehicle_category.errors %}
+                    <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="d-flex align-items-center justify-content-end mt-4">
+                <div>
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary me-2">Cancel</a>
+                    {{ form.submit(class="btn btn-primary") }}
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Show/hide disability details based on selection
+    document.getElementById('any_disability').addEventListener('change', function() {
+        const disabilityDetails = document.getElementById('disability_details');
+        const detailsContainer = disabilityDetails.closest('.col-md-6');
+        
+        if (this.value === 'yes') {
+            detailsContainer.style.display = 'block';
+        } else {
+            detailsContainer.style.display = 'none';
+            disabilityDetails.value = '';
+        }
+    });
+    
+    // Show/hide previous license details based on selection
+    document.getElementById('has_previous_license').addEventListener('change', function() {
+        const prevLicenseNum = document.getElementById('previous_license_number');
+        const prevLicenseAuth = document.getElementById('previous_license_authority');
+        const numContainer = prevLicenseNum.closest('.col-md-4');
+        const authContainer = prevLicenseAuth.closest('.col-md-4');
+        
+        if (this.value === 'yes') {
+            numContainer.style.display = 'block';
+            authContainer.style.display = 'block';
+        } else {
+            numContainer.style.display = 'none';
+            authContainer.style.display = 'none';
+            prevLicenseNum.value = '';
+            prevLicenseAuth.value = '';
+        }
+    });
+    
+    // Initialize form state
+    window.onload = function() {
+        // Initialize disability fields
+        const disabilitySelect = document.getElementById('any_disability');
+        const disabilityDetails = document.getElementById('disability_details');
+        const detailsContainer = disabilityDetails.closest('.col-md-6');
+        
+        if (disabilitySelect.value === 'no') {
+            detailsContainer.style.display = 'none';
+        }
+        
+        // Initialize previous license fields
+        const prevLicenseSelect = document.getElementById('has_previous_license');
+        const prevLicenseNum = document.getElementById('previous_license_number');
+        const prevLicenseAuth = document.getElementById('previous_license_authority');
+        const numContainer = prevLicenseNum.closest('.col-md-4');
+        const authContainer = prevLicenseAuth.closest('.col-md-4');
+        
+        if (prevLicenseSelect.value === 'no') {
+            numContainer.style.display = 'none';
+            authContainer.style.display = 'none';
+        }
+    };
+</script>
+{% endblock %}

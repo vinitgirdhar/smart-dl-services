@@ -1,0 +1,453 @@
+{% extends "admin/layout.html" %}
+
+{% block admin_title %} - Learning License{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Learning License Applications</h4>
+        <div class="badge bg-info text-white">{{ applications.total }} Applications</div>
+    </div>
+    <div class="card-body">
+        <!-- Filter Form -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="GET" action="{{ url_for('admin_learning_license') }}">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label for="status" class="form-label">{{ filter_form.status.label }}</label>
+                            {{ filter_form.status(class="form-select") }}
+                        </div>
+                        <div class="col-md-3">
+                            <label for="date_from" class="form-label">{{ filter_form.date_from.label }}</label>
+                            {{ filter_form.date_from(class="form-control", type="date") }}
+                        </div>
+                        <div class="col-md-3">
+                            <label for="date_to" class="form-label">{{ filter_form.date_to.label }}</label>
+                            {{ filter_form.date_to(class="form-control", type="date") }}
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end">
+                            {{ filter_form.submit(class="btn btn-primary me-2") }}
+                            <a href="{{ url_for('admin_learning_license') }}" class="btn btn-outline-secondary">Reset</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Applications Table -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Applicant Name</th>
+                        <th>Vehicle Category</th>
+                        <th>Submission Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in applications.items %}
+                    <tr>
+                        <td>{{ application.application_id }}</td>
+                        <td>{{ application.user.first_name }} {{ application.user.last_name }}</td>
+                        <td>{{ application.vehicle_category }}</td>
+                        <td>{{ application.created_at.strftime('%d-%m-%Y') }}</td>
+                        <td>
+                            {% if application.status == 'Pending' %}
+                            <span class="badge bg-warning text-dark">{{ application.status }}</span>
+                            {% elif application.status == 'Verified' %}
+                            <span class="badge bg-info">{{ application.status }}</span>
+                            {% elif application.status == 'Approved' %}
+                            <span class="badge bg-success">{{ application.status }}</span>
+                            {% elif application.status == 'Rejected' %}
+                            <span class="badge bg-danger">{{ application.status }}</span>
+                            {% elif application.status == 'Issued' %}
+                            <span class="badge bg-primary">{{ application.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#applicationModal{{ application.id }}">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            {% if application.status == 'Pending' %}
+                            <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#approveModal{{ application.id }}">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    <!-- Application View Modal -->
+                    <div class="modal fade" id="applicationModal{{ application.id }}" tabindex="-1" aria-labelledby="applicationModalLabel{{ application.id }}" aria-hidden="true">
+                        <div class="modal-dialog modal-xl">
+                            <div class="modal-content">
+                                <div class="modal-header bg-dark text-white">
+                                    <h5 class="modal-title" id="applicationModalLabel{{ application.id }}">Learning License Application - {{ application.application_id }}</h5>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <ul class="nav nav-tabs" id="applicationTabs{{ application.id }}" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link active" id="personal-tab{{ application.id }}" data-bs-toggle="tab" data-bs-target="#personal{{ application.id }}" type="button" role="tab" aria-controls="personal" aria-selected="true">
+                                                <i class="fas fa-user me-1"></i>Personal
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="contact-tab{{ application.id }}" data-bs-toggle="tab" data-bs-target="#contact{{ application.id }}" type="button" role="tab" aria-controls="contact" aria-selected="false">
+                                                <i class="fas fa-phone me-1"></i>Contact
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="address-tab{{ application.id }}" data-bs-toggle="tab" data-bs-target="#address{{ application.id }}" type="button" role="tab" aria-controls="address" aria-selected="false">
+                                                <i class="fas fa-home me-1"></i>Address
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="medical-tab{{ application.id }}" data-bs-toggle="tab" data-bs-target="#medical{{ application.id }}" type="button" role="tab" aria-controls="medical" aria-selected="false">
+                                                <i class="fas fa-heartbeat me-1"></i>Medical
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="documents-tab{{ application.id }}" data-bs-toggle="tab" data-bs-target="#documents{{ application.id }}" type="button" role="tab" aria-controls="documents" aria-selected="false">
+                                                <i class="fas fa-file-alt me-1"></i>Documents
+                                            </button>
+                                        </li>
+                                    </ul>
+                                    <div class="tab-content p-3 border border-top-0 rounded-bottom" id="applicationTabContent{{ application.id }}">
+                                        <!-- Personal Information Tab -->
+                                        <div class="tab-pane fade show active" id="personal{{ application.id }}" role="tabpanel" aria-labelledby="personal-tab{{ application.id }}">
+                                            <h6 class="mb-3">Personal Information</h6>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <table class="table table-bordered">
+                                                        <tr>
+                                                            <th style="width: 40%">First Name</th>
+                                                            <td>{{ application.user.first_name }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Last Name</th>
+                                                            <td>{{ application.user.last_name }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Father's Name</th>
+                                                            <td>{{ application.father_name }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Mother's Name</th>
+                                                            <td>{{ application.mother_name }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Date of Birth</th>
+                                                            <td>{{ application.user.dob.strftime('%d-%m-%Y') }}</td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <table class="table table-bordered">
+                                                        <tr>
+                                                            <th style="width: 40%">Gender</th>
+                                                            <td>{{ application.user.gender }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Place of Birth</th>
+                                                            <td>{{ application.place_of_birth }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Marital Status</th>
+                                                            <td>{{ application.marital_status }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Citizenship</th>
+                                                            <td>{{ application.citizenship }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Vehicle Category</th>
+                                                            <td>{{ application.vehicle_category }}</td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Contact Information Tab -->
+                                        <div class="tab-pane fade" id="contact{{ application.id }}" role="tabpanel" aria-labelledby="contact-tab{{ application.id }}">
+                                            <h6 class="mb-3">Contact Information</h6>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <table class="table table-bordered">
+                                                        <tr>
+                                                            <th style="width: 40%">Email</th>
+                                                            <td>{{ application.user.email }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Mobile Number</th>
+                                                            <td>{{ application.user.mobile }}</td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <table class="table table-bordered">
+                                                        <tr>
+                                                            <th style="width: 40%">Emergency Contact</th>
+                                                            <td>{{ application.emergency_contact }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Emergency Contact Name</th>
+                                                            <td>{{ application.emergency_contact_name }}</td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Address Information Tab -->
+                                        <div class="tab-pane fade" id="address{{ application.id }}" role="tabpanel" aria-labelledby="address-tab{{ application.id }}">
+                                            <h6 class="mb-3">Address Information</h6>
+                                            <table class="table table-bordered">
+                                                <tr>
+                                                    <th style="width: 20%">Permanent Address</th>
+                                                    <td>{{ application.user.address }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>City</th>
+                                                    <td>{{ application.user.city }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>State</th>
+                                                    <td>{{ application.user.state }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>PIN Code</th>
+                                                    <td>{{ application.user.pincode }}</td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                        
+                                        <!-- Medical Information Tab -->
+                                        <div class="tab-pane fade" id="medical{{ application.id }}" role="tabpanel" aria-labelledby="medical-tab{{ application.id }}">
+                                            <h6 class="mb-3">Medical Information</h6>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <table class="table table-bordered">
+                                                        <tr>
+                                                            <th style="width: 40%">Aadhar Number</th>
+                                                            <td>{{ application.aadhar_number }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Blood Group</th>
+                                                            <td>{{ application.blood_group }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Identification Mark</th>
+                                                            <td>{{ application.identification_mark }}</td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <table class="table table-bordered">
+                                                        <tr>
+                                                            <th style="width: 40%">Medical Fitness</th>
+                                                            <td>
+                                                                {% if application.medical_fitness %}
+                                                                <span class="text-success"><i class="fas fa-check-circle me-1"></i>Declared Fit</span>
+                                                                {% else %}
+                                                                <span class="text-danger"><i class="fas fa-times-circle me-1"></i>Not Declared</span>
+                                                                {% endif %}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Any Disability</th>
+                                                            <td>{{ application.any_disability }}</td>
+                                                        </tr>
+                                                        {% if application.any_disability == 'yes' %}
+                                                        <tr>
+                                                            <th>Disability Details</th>
+                                                            <td>{{ application.disability_details }}</td>
+                                                        </tr>
+                                                        {% endif %}
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Documents Tab -->
+                                        <div class="tab-pane fade" id="documents{{ application.id }}" role="tabpanel" aria-labelledby="documents-tab{{ application.id }}">
+                                            <h6 class="mb-3">Uploaded Documents</h6>
+                                            {% if application.documents %}
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Document Type</th>
+                                                            <th>Filename</th>
+                                                            <th>Uploaded On</th>
+                                                            <th>Actions</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {% for document in application.documents %}
+                                                        <tr>
+                                                            <td>{{ document.document_type }}</td>
+                                                            <td>{{ document.filename }}</td>
+                                                            <td>{{ document.uploaded_at.strftime('%d-%m-%Y %H:%M') }}</td>
+                                                            <td>
+                                                                <button class="btn btn-sm btn-primary">
+                                                                    <i class="fas fa-eye"></i> View
+                                                                </button>
+                                                                <button class="btn btn-sm btn-secondary">
+                                                                    <i class="fas fa-download"></i> Download
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        {% endfor %}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            {% else %}
+                                            <div class="alert alert-warning">
+                                                <i class="fas fa-exclamation-triangle me-2"></i>No documents uploaded for this application.
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Application Status -->
+                                    <div class="mt-4">
+                                        <h6>Application Status</h6>
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <strong>Current Status:</strong>
+                                                        {% if application.status == 'Pending' %}
+                                                        <span class="badge bg-warning text-dark ms-2">{{ application.status }}</span>
+                                                        {% elif application.status == 'Verified' %}
+                                                        <span class="badge bg-info ms-2">{{ application.status }}</span>
+                                                        {% elif application.status == 'Approved' %}
+                                                        <span class="badge bg-success ms-2">{{ application.status }}</span>
+                                                        {% elif application.status == 'Rejected' %}
+                                                        <span class="badge bg-danger ms-2">{{ application.status }}</span>
+                                                        {% elif application.status == 'Issued' %}
+                                                        <span class="badge bg-primary ms-2">{{ application.status }}</span>
+                                                        {% endif %}
+                                                    </div>
+                                                    <div>
+                                                        <strong>Updated On:</strong> {{ application.updated_at.strftime('%d-%m-%Y %H:%M') }}
+                                                    </div>
+                                                </div>
+                                                
+                                                {% if application.rejected_reason %}
+                                                <div class="mt-3">
+                                                    <strong>Rejection Reason:</strong>
+                                                    <p class="mb-0 text-danger">{{ application.rejected_reason }}</p>
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    {% if application.status == 'Pending' %}
+                                    <div class="mt-4">
+                                        <h6>Take Action</h6>
+                                        <form method="POST" action="{{ url_for('application_action', id=application.id) }}">
+                                            {{ action_form.hidden_tag() }}
+                                            {{ action_form.application_id(value=application.id) }}
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <label for="action" class="form-label">{{ action_form.action.label }}</label>
+                                                    {{ action_form.action(class="form-select") }}
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <label for="reason" class="form-label">{{ action_form.reason.label }}</label>
+                                                    {{ action_form.reason(class="form-control", rows=2) }}
+                                                    {% if action_form.reason.errors %}
+                                                    <div class="invalid-feedback d-block">
+                                                        {% for error in action_form.reason.errors %}
+                                                        <span>{{ error }}</span>
+                                                        {% endfor %}
+                                                    </div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <div class="mt-3">
+                                                {{ action_form.submit(class="btn btn-primary") }}
+                                            </div>
+                                        </form>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    {% if application.status == 'Pending' %}
+                                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#approveModal{{ application.id }}" data-bs-dismiss="modal">
+                                        <i class="fas fa-check me-1"></i>Approve Application
+                                    </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Approve Modal -->
+                    <div class="modal fade" id="approveModal{{ application.id }}" tabindex="-1" aria-labelledby="approveModalLabel{{ application.id }}" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="approveModalLabel{{ application.id }}">Approve Learning License Application</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Are you sure you want to approve the learning license application for <strong>{{ application.user.first_name }} {{ application.user.last_name }}</strong>?</p>
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle me-2"></i>Application ID: {{ application.application_id }}
+                                    </div>
+                                    <form method="POST" action="{{ url_for('application_action', id=application.id) }}" id="quickApproveForm{{ application.id }}">
+                                        {{ action_form.hidden_tag() }}
+                                        {{ action_form.application_id(value=application.id) }}
+                                        {{ action_form.action(value='approve', hidden='hidden') }}
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-success" form="quickApproveForm{{ application.id }}">
+                                        <i class="fas fa-check me-1"></i>Approve
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% if applications.pages > 1 %}
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item {{ 'disabled' if applications.page == 1 else '' }}">
+                    <a class="page-link" href="{{ url_for('admin_learning_license', page=applications.prev_num, status=request.args.get('status', 'all'), date_from=request.args.get('date_from'), date_to=request.args.get('date_to')) if applications.has_prev else '#' }}">Previous</a>
+                </li>
+                {% for page_num in applications.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                    {% if page_num %}
+                        <li class="page-item {{ 'active' if page_num == applications.page else '' }}">
+                            <a class="page-link" href="{{ url_for('admin_learning_license', page=page_num, status=request.args.get('status', 'all'), date_from=request.args.get('date_from'), date_to=request.args.get('date_to')) }}">{{ page_num }}</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+                <li class="page-item {{ 'disabled' if applications.page == applications.pages else '' }}">
+                    <a class="page-link" href="{{ url_for('admin_learning_license', page=applications.next_num, status=request.args.get('status', 'all'), date_from=request.args.get('date_from'), date_to=request.args.get('date_to')) if applications.has_next else '#' }}">Next</a>
+                </li>
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

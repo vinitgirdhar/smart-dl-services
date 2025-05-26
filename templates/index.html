@@ -1,0 +1,315 @@
+{% extends "layout.html" %}
+
+{% block title %} - Home{% endblock %}
+
+{% block content %}
+<div class="jumbotron bg-black text-white p-5 rounded-3 mb-4">
+    <h1 class="display-4">Welcome to Smart Driving License Service</h1>
+    <p class="lead">A comprehensive portal for all your driving license needs</p>
+    <hr class="my-4">
+    <p>Apply for new licenses, renew existing ones, or update your details - all in one place.</p>
+    {% if not session.get('user_id') %}
+    <div class="d-flex gap-2">
+        <a class="btn btn-dark btn-lg" href="{{ url_for('login') }}" role="button">
+            <i class="fas fa-sign-in-alt me-1"></i> Login
+        </a>
+        <a class="btn btn-outline-light btn-lg" href="{{ url_for('register') }}" role="button">
+            <i class="fas fa-user-plus me-1"></i> Register
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{% if session.get('user_id') and not session.get('is_admin') %}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm hover:shadow-lg transition-all">
+            <div class="card-header">
+                <h5 class="card-title text-center mb-0">Apply for Learning License</h5>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <div class="text-center mb-3">
+                    <i class="fas fa-book-reader fa-4x"></i>
+                </div>
+                <p class="card-text flex-grow-1">Start your journey with a Learning License. Get your learner's permit to practice driving safely.</p>
+                <a href="{{ url_for('learning_license') }}" class="btn btn-dark mt-3">
+                    <i class="fas fa-arrow-right me-1"></i> Apply Now
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm hover:shadow-lg transition-all">
+            <div class="card-header">
+                <h5 class="card-title text-center mb-0">Apply for Driving License</h5>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <div class="text-center mb-3">
+                    <i class="fas fa-id-card fa-4x"></i>
+                </div>
+                <p class="card-text flex-grow-1">Ready to drive? Apply for your permanent driving license after completion of your learning period.</p>
+                <a href="{{ url_for('driving_license') }}" class="btn btn-dark mt-3">
+                    <i class="fas fa-arrow-right me-1"></i> Apply Now
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm hover:shadow-lg transition-all">
+            <div class="card-header">
+                <h5 class="card-title text-center mb-0">Renew Driving License</h5>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <div class="text-center mb-3">
+                    <i class="fas fa-sync-alt fa-4x"></i>
+                </div>
+                <p class="card-text flex-grow-1">Is your license expiring soon? Renew it easily with our streamlined renewal process.</p>
+                <a href="{{ url_for('renew_license') }}" class="btn btn-dark mt-3">
+                    <i class="fas fa-arrow-right me-1"></i> Renew Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm hover:shadow-lg transition-all">
+            <div class="card-header">
+                <h5 class="card-title text-center mb-0">Change Details</h5>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <div class="text-center mb-3">
+                    <i class="fas fa-edit fa-4x"></i>
+                </div>
+                <p class="card-text flex-grow-1">Update your address or contact information quickly and efficiently.</p>
+                <a href="{{ url_for('change_details') }}" class="btn btn-dark mt-3">
+                    <i class="fas fa-arrow-right me-1"></i> Update Details
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm hover:shadow-lg transition-all">
+            <div class="card-header">
+                <h5 class="card-title text-center mb-0">Check RC Details</h5>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <div class="text-center mb-3">
+                    <i class="fas fa-car fa-4x"></i>
+                </div>
+                <p class="card-text flex-grow-1">View your vehicle registration certificate details and information.</p>
+                <a href="{{ url_for('rc_details') }}" class="btn btn-dark mt-3">
+                    <i class="fas fa-arrow-right me-1"></i> Check Details
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm hover:shadow-lg transition-all">
+            <div class="card-header">
+                <h5 class="card-title text-center mb-0">Check Application Status</h5>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <div class="text-center mb-3">
+                    <i class="fas fa-search fa-4x"></i>
+                </div>
+                <p class="card-text flex-grow-1">Track the status of your license application in real-time.</p>
+                <a href="{{ url_for('application_status') }}" class="btn btn-dark mt-3">
+                    <i class="fas fa-arrow-right me-1"></i> Check Status
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% elif not session.get('user_id') %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h2 class="card-title text-center mb-0">Our Services</h2>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0 me-3">
+                                <i class="fas fa-book-reader fa-2x"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Learning License</h5>
+                                <p class="mb-0">Get your learner's permit</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0 me-3">
+                                <i class="fas fa-id-card fa-2x"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Driving License</h5>
+                                <p class="mb-0">Apply for permanent license</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0 me-3">
+                                <i class="fas fa-sync-alt fa-2x"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">License Renewal</h5>
+                                <p class="mb-0">Renew your existing license</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0 me-3">
+                                <i class="fas fa-edit fa-2x"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Change Details</h5>
+                                <p class="mb-0">Update your information</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0 me-3">
+                                <i class="fas fa-car fa-2x"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">RC Details</h5>
+                                <p class="mb-0">Check vehicle registration</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0 me-3">
+                                <i class="fas fa-search fa-2x"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Application Status</h5>
+                                <p class="mb-0">Track your application</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white">
+                <h3 class="card-title mb-0"><i class="fas fa-traffic-light me-2"></i>Latest Traffic Rules & Tips</h3>
+            </div>
+            <div class="card-body">
+                <div class="did-you-know mb-4">
+                    <h5 class="border-bottom pb-2"><i class="fas fa-lightbulb text-warning me-2"></i>Did You Know?</h5>
+                    <ul class="list-group list-group-flush mt-3">
+                        <li class="list-group-item bg-transparent px-0">
+                            <span class="badge bg-danger me-2">NEW RULE</span>
+                            Increased penalties for using mobile phones while driving - ₹5,000 fine effective from April 1, 2025.
+                        </li>
+                        <li class="list-group-item bg-transparent px-0">
+                            <span class="badge bg-info me-2">TIP</span>
+                            Always keep a safe distance of at least 3 seconds from the vehicle in front of you.
+                        </li>
+                        <li class="list-group-item bg-transparent px-0">
+                            <span class="badge bg-warning text-dark me-2">WARNING</span>
+                            Not wearing seat belts now attracts a penalty of ₹2,000 for all occupants.
+                        </li>
+                        <li class="list-group-item bg-transparent px-0">
+                            <span class="badge bg-success me-2">REMINDER</span>
+                            Carry your original driving license or digital license in DigiLocker while driving.
+                        </li>
+                        <li class="list-group-item bg-transparent px-0">
+                            <span class="badge bg-danger me-2">ALERT</span>
+                            Overspeeding penalties have been increased to ₹2,000-₹4,000 depending on vehicle category.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white">
+                <h3 class="card-title mb-0"><i class="fas fa-bullhorn me-2"></i>Recent Announcements</h3>
+            </div>
+            <div class="card-body">
+                <div class="announcements">
+                    <div class="card mb-3 border-left-info">
+                        <div class="card-body py-3">
+                            <div class="d-flex align-items-center mb-1">
+                                <span class="badge bg-primary me-2">NEW FEATURE</span>
+                                <h6 class="mb-0">Vehicle RC Check Now Available</h6>
+                                <small class="text-muted ms-auto">April 1, 2025</small>
+                            </div>
+                            <p class="small mb-0">You can now check RC details of your vehicle directly through our portal.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card mb-3 border-left-warning">
+                        <div class="card-body py-3">
+                            <div class="d-flex align-items-center mb-1">
+                                <span class="badge bg-warning text-dark me-2">MAINTENANCE</span>
+                                <h6 class="mb-0">Scheduled System Maintenance</h6>
+                                <small class="text-muted ms-auto">April 5, 2025</small>
+                            </div>
+                            <p class="small mb-0">The system will be unavailable from 2 AM to 5 AM on April 5, 2025 for maintenance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card mb-3 border-left-success">
+                        <div class="card-body py-3">
+                            <div class="d-flex align-items-center mb-1">
+                                <span class="badge bg-success me-2">UPDATE</span>
+                                <h6 class="mb-0">New Driving Test Slot Booking System</h6>
+                                <small class="text-muted ms-auto">March 25, 2025</small>
+                            </div>
+                            <p class="small mb-0">Enhanced slot booking system with real-time availability and location selection.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card border-left-info">
+                        <div class="card-body py-3">
+                            <div class="d-flex align-items-center mb-1">
+                                <span class="badge bg-info me-2">NOTIFICATION</span>
+                                <h6 class="mb-0">Government Order on License Validity</h6>
+                                <small class="text-muted ms-auto">March 15, 2025</small>
+                            </div>
+                            <p class="small mb-0">As per new government order, all driving licenses issued after April 2025 will have digital signatures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .border-left-info {
+        border-left: 4px solid var(--bs-info);
+    }
+    .border-left-warning {
+        border-left: 4px solid var(--bs-warning);
+    }
+    .border-left-success {
+        border-left: 4px solid var(--bs-success);
+    }
+    .border-left-danger {
+        border-left: 4px solid var(--bs-danger);
+    }
+</style>
+{% endif %}
+{% endblock %}

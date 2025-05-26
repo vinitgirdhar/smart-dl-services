@@ -1,0 +1,134 @@
+Project Title: Smart Driving License Service
+Objective:
+Create a comprehensive web portal using Python Flask for managing all services related to driving licenses, including learning license applications, driving test bookings, renewals, address changes, and admin approval workflows.
+
+Tech Stack:
+Backend: Python, Flask
+
+Database: SQLite (for simplicity and ease of development)
+
+Frontend: HTML, Tailwind CSS, JavaScript (minimal, mostly for form enhancements and user experience)
+
+Templating Engine: Jinja2 (comes with Flask)
+
+Geolocation: Nominatim API for geocoding user pincode
+
+Data Storage: SQLite database with SQLAlchemy ORM
+
+File Handling: Document upload via DocumentUpload model
+
+User Roles and Features:
+User Authentication:
+
+Login/Signup: Implement login and signup functionality with password hashing using Werkzeug.
+
+Session Management: Store user_id and username in the Flask session upon successful login.
+
+Homepage:
+
+Display clickable buttons for:
+
+"Apply for Learning License"
+
+"Apply for Driving License"
+
+"Renew Driving License"
+
+"Change Details"
+
+"Check RC Details" (basic placeholder)
+
+"DL Application Status"
+
+Learning License Application:
+
+Application Form: Collect personal, contact, address, medical, and citizenship information.
+
+Document Upload: Allow users to upload official documents (Aadhar Card, passport, etc.).
+
+Dummy Payment System: Simulate payment for ₹250.
+
+Application ID Generation: Generate a unique application ID upon successful payment.
+
+Driving License Slot Booking:
+
+Prerequisites: Require a valid learning license.
+
+Summary Display: Show a summary of user documents for verification.
+
+Geolocation: Use Nominatim API to geocode user's pincode and display nearest RTOs on a Leaflet.js map.
+
+Slot Selection: Allow users to select time slots for driving tests.
+
+License Number Generation: Generate a unique license number upon successful payment.
+
+License Renewal:
+
+Input Existing License Number: Users enter their existing driving license number.
+
+Dummy Payment System: Simulate payment for ₹300.
+
+Confirmation Message: Display a confirmation message indicating successful renewal.
+
+Change of Address/Contact:
+
+Input License Number: Users enter their driving license number to fetch prefilled forms.
+
+Update Details: Allow users to update address and contact details in the database.
+
+Application Status Check:
+
+Input Application ID/License Number: Users can check the status using either.
+
+Status Display: Show application type, status, submission date, and estimated completion time.
+
+Admin Dashboard:
+
+Admin Login Credentials:
+
+Username: admin
+
+Password: admin@123
+
+Features:
+
+View statistics (Pending, Verified, Approved, Rejected, Issued).
+
+Filter/Search applications.
+
+Approve or reject applications with reasons.
+
+Payment Processing:
+
+Simulated Payments:
+
+Learning license: ₹250
+
+Driving license: ₹500
+
+Renewal: ₹300
+
+Payment Confirmation: Update application status in the database upon payment confirmation.
+
+Document Upload:
+
+File Types: Allow PDF and image uploads.
+
+Data Storage: Store uploaded documents in the database using the DocumentUpload model.
+
+Chatbot:
+
+Rule-Based Chatbot: Implement a simple chatbot for FAQs related to driving licenses.
+
+UX Features:
+Responsive Forms and Layouts: Use Tailwind CSS for styling.
+
+Tracking Bar: Display a tracking bar for application status.
+
+Leaflet.js Map: Show user's location and nearest RTOs.
+
+Flash Messages: Provide feedback through flash messages.
+
+Session-Controlled Access: Ensure access control based on user sessions.
+
+This version includes the admin login credentials explicitly under the Admin Dashboard section while maintaining all other functionalities intact.

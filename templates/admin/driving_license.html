@@ -1,0 +1,373 @@
+{% extends "admin/layout.html" %}
+
+{% block admin_title %} - Driving License{% endblock %}
+
+{% block admin_content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0"><i class="fas fa-id-card me-2"></i>Driving License Applications</h4>
+        <div class="badge bg-info text-white">{{ applications.total }} Applications</div>
+    </div>
+    <div class="card-body">
+        <!-- Filter Form -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="GET" action="{{ url_for('admin_driving_license') }}">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label for="status" class="form-label">{{ filter_form.status.label }}</label>
+                            {{ filter_form.status(class="form-select") }}
+                        </div>
+                        <div class="col-md-3">
+                            <label for="date_from" class="form-label">{{ filter_form.date_from.label }}</label>
+                            {{ filter_form.date_from(class="form-control", type="date") }}
+                        </div>
+                        <div class="col-md-3">
+                            <label for="date_to" class="form-label">{{ filter_form.date_to.label }}</label>
+                            {{ filter_form.date_to(class="form-control", type="date") }}
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end">
+                            {{ filter_form.submit(class="btn btn-primary me-2") }}
+                            <a href="{{ url_for('admin_driving_license') }}" class="btn btn-outline-secondary">Reset</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Applications Table -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Applicant Name</th>
+                        <th>Vehicle Category</th>
+                        <th>Test Date/Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in applications.items %}
+                    <tr>
+                        <td>{{ application.application_id }}</td>
+                        <td>{{ application.user.first_name }} {{ application.user.last_name }}</td>
+                        <td>{{ application.vehicle_category }}</td>
+                        <td>
+                            {% if application.test_slot %}
+                            {{ application.test_slot.slot_date.strftime('%d-%m-%Y') }} at {{ application.test_slot.slot_time }}
+                            {% else %}
+                            <span class="text-muted">Not scheduled</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if application.status == 'Pending' %}
+                            <span class="badge bg-warning text-dark">{{ application.status }}</span>
+                            {% elif application.status == 'Verified' %}
+                            <span class="badge bg-info">{{ application.status }}</span>
+                            {% elif application.status == 'Approved' %}
+                            <span class="badge bg-success">{{ application.status }}</span>
+                            {% elif application.status == 'Rejected' %}
+                            <span class="badge bg-danger">{{ application.status }}</span>
+                            {% elif application.status == 'Issued' %}
+                            <span class="badge bg-primary">{{ application.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#applicationModal{{ application.id }}">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            {% if application.status == 'Verified' %}
+                            <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#testCompletedModal{{ application.id }}">
+                                <i class="fas fa-check"></i> Test Complete
+                            </button>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    <!-- Application View Modal -->
+                    <div class="modal fade" id="applicationModal{{ application.id }}" tabindex="-1" aria-labelledby="applicationModalLabel{{ application.id }}" aria-hidden="true">
+                        <div class="modal-dialog modal-xl">
+                            <div class="modal-content">
+                                <div class="modal-header bg-dark text-white">
+                                    <h5 class="modal-title" id="applicationModalLabel{{ application.id }}">Driving License Application - {{ application.application_id }}</h5>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row mb-4">
+                                        <div class="col-md-6">
+                                            <div class="card h-100">
+                                                <div class="card-header">
+                                                    <h6 class="mb-0"><i class="fas fa-user me-2"></i>Applicant Information</h6>
+                                                </div>
+                                                <div class="card-body">
+                                                    <table class="table table-bordered">
+                                                        <tr>
+                                                            <th style="width: 40%">Name</th>
+                                                            <td>{{ application.user.first_name }} {{ application.user.last_name }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Date of Birth</th>
+                                                            <td>{{ application.user.dob.strftime('%d-%m-%Y') }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Gender</th>
+                                                            <td>{{ application.user.gender }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Mobile</th>
+                                                            <td>{{ application.user.mobile }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Email</th>
+                                                            <td>{{ application.user.email }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Address</th>
+                                                            <td>{{ application.user.address }}, {{ application.user.city }}, {{ application.user.state }} - {{ application.user.pincode }}</td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card h-100">
+                                                <div class="card-header">
+                                                    <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Application Details</h6>
+                                                </div>
+                                                <div class="card-body">
+                                                    <table class="table table-bordered">
+                                                        <tr>
+                                                            <th style="width: 40%">Application ID</th>
+                                                            <td>{{ application.application_id }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Learning License ID</th>
+                                                            <td>{{ application.learning_license_id }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Vehicle Category</th>
+                                                            <td>{{ application.vehicle_category }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Application Date</th>
+                                                            <td>{{ application.created_at.strftime('%d-%m-%Y') }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Status</th>
+                                                            <td>
+                                                                {% if application.status == 'Pending' %}
+                                                                <span class="badge bg-warning text-dark">{{ application.status }}</span>
+                                                                {% elif application.status == 'Verified' %}
+                                                                <span class="badge bg-info">{{ application.status }}</span>
+                                                                {% elif application.status == 'Approved' %}
+                                                                <span class="badge bg-success">{{ application.status }}</span>
+                                                                {% elif application.status == 'Rejected' %}
+                                                                <span class="badge bg-danger">{{ application.status }}</span>
+                                                                {% elif application.status == 'Issued' %}
+                                                                <span class="badge bg-primary">{{ application.status }}</span>
+                                                                {% endif %}
+                                                            </td>
+                                                        </tr>
+                                                        {% if application.license %}
+                                                        <tr>
+                                                            <th>License Number</th>
+                                                            <td>{{ application.license.license_number }}</td>
+                                                        </tr>
+                                                        {% endif %}
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mb-4">
+                                        <div class="col-12">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h6 class="mb-0"><i class="fas fa-calendar-check me-2"></i>Test Slot Information</h6>
+                                                </div>
+                                                <div class="card-body">
+                                                    {% if application.test_slot %}
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <table class="table table-bordered">
+                                                                <tr>
+                                                                    <th style="width: 40%">RTO Name</th>
+                                                                    <td>{{ application.test_slot.rto_name }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <th>Test Date</th>
+                                                                    <td>{{ application.test_slot.slot_date.strftime('%d-%m-%Y') }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <th>Test Time</th>
+                                                                    <td>{{ application.test_slot.slot_time }}</td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="alert alert-info mb-0">
+                                                                <h6 class="mb-2"><i class="fas fa-info-circle me-2"></i>Test Instructions</h6>
+                                                                <p class="mb-0">The applicant must arrive at least 30 minutes before the scheduled test time with their Learning License and valid ID proof.</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    {% else %}
+                                                    <div class="alert alert-warning mb-0">
+                                                        <i class="fas fa-exclamation-triangle me-2"></i>No test slot has been booked for this application.
+                                                    </div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    {% if application.status == 'Verified' %}
+                                    <div class="card">
+                                        <div class="card-header bg-info text-white">
+                                            <h6 class="mb-0"><i class="fas fa-tasks me-2"></i>Test Verification</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <p>This application is ready for driving test verification. After the applicant completes the test, mark the test as completed with the appropriate result.</p>
+                                            <form method="POST" action="{{ url_for('application_action', id=application.id) }}">
+                                                {{ action_form.hidden_tag() }}
+                                                {{ action_form.application_id(value=application.id) }}
+                                                <div class="row mb-3">
+                                                    <div class="col-md-4">
+                                                        <label for="action" class="form-label">{{ action_form.action.label }}</label>
+                                                        {{ action_form.action(class="form-select") }}
+                                                    </div>
+                                                    <div class="col-md-8">
+                                                        <label for="reason" class="form-label">{{ action_form.reason.label }}</label>
+                                                        {{ action_form.reason(class="form-control", rows=2, placeholder="Required if rejected") }}
+                                                        {% if action_form.reason.errors %}
+                                                        <div class="invalid-feedback d-block">
+                                                            {% for error in action_form.reason.errors %}
+                                                            <span>{{ error }}</span>
+                                                            {% endfor %}
+                                                        </div>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                                <div class="mt-3">
+                                                    {{ action_form.submit(class="btn btn-primary") }}
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    {% if application.status == 'Verified' %}
+                                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#testCompletedModal{{ application.id }}" data-bs-dismiss="modal">
+                                        <i class="fas fa-check me-1"></i>Mark Test Complete
+                                    </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Test Completed Modal -->
+                    {% if application.status == 'Verified' %}
+                    <div class="modal fade" id="testCompletedModal{{ application.id }}" tabindex="-1" aria-labelledby="testCompletedModalLabel{{ application.id }}" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="testCompletedModalLabel{{ application.id }}">Driving Test Result</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Enter the driving test result for <strong>{{ application.user.first_name }} {{ application.user.last_name }}</strong>:</p>
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle me-2"></i>Test Date: {% if application.test_slot %}{{ application.test_slot.slot_date.strftime('%d-%m-%Y') }} at {{ application.test_slot.slot_time }}{% else %}Not scheduled{% endif %}
+                                    </div>
+                                    <form method="POST" action="{{ url_for('application_action', id=application.id) }}" id="testResultForm{{ application.id }}">
+                                        {{ action_form.hidden_tag() }}
+                                        {{ action_form.application_id(value=application.id) }}
+                                        <div class="mb-3">
+                                            <label class="form-label">Test Result</label>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="radio" name="action" id="testPassed{{ application.id }}" value="approve" checked>
+                                                <label class="form-check-label" for="testPassed{{ application.id }}">
+                                                    <span class="text-success"><i class="fas fa-check-circle me-1"></i>Passed</span>
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="action" id="testFailed{{ application.id }}" value="reject">
+                                                <label class="form-check-label" for="testFailed{{ application.id }}">
+                                                    <span class="text-danger"><i class="fas fa-times-circle me-1"></i>Failed</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3 rejection-reason-container" style="display: none;">
+                                            <label for="reason{{ application.id }}" class="form-label">Reason for Failure</label>
+                                            <textarea class="form-control" id="reason{{ application.id }}" name="reason" rows="3" placeholder="Provide details about why the applicant failed the driving test"></textarea>
+                                        </div>
+                                    </form>
+
+                                    <script>
+                                        document.addEventListener('DOMContentLoaded', function() {
+                                            const testFailedRadio{{ application.id }} = document.getElementById('testFailed{{ application.id }}');
+                                            const testPassedRadio{{ application.id }} = document.getElementById('testPassed{{ application.id }}');
+                                            const rejectionContainer = testFailedRadio{{ application.id }}.closest('form').querySelector('.rejection-reason-container');
+                                            
+                                            testFailedRadio{{ application.id }}.addEventListener('change', function() {
+                                                if (this.checked) {
+                                                    rejectionContainer.style.display = 'block';
+                                                }
+                                            });
+                                            
+                                            testPassedRadio{{ application.id }}.addEventListener('change', function() {
+                                                if (this.checked) {
+                                                    rejectionContainer.style.display = 'none';
+                                                }
+                                            });
+                                        });
+                                    </script>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-primary" form="testResultForm{{ application.id }}">
+                                        <i class="fas fa-save me-1"></i>Submit Result
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% if applications.pages > 1 %}
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item {{ 'disabled' if applications.page == 1 else '' }}">
+                    <a class="page-link" href="{{ url_for('admin_driving_license', page=applications.prev_num, status=request.args.get('status', 'all'), date_from=request.args.get('date_from'), date_to=request.args.get('date_to')) if applications.has_prev else '#' }}">Previous</a>
+                </li>
+                {% for page_num in applications.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                    {% if page_num %}
+                        <li class="page-item {{ 'active' if page_num == applications.page else '' }}">
+                            <a class="page-link" href="{{ url_for('admin_driving_license', page=page_num, status=request.args.get('status', 'all'), date_from=request.args.get('date_from'), date_to=request.args.get('date_to')) }}">{{ page_num }}</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+                <li class="page-item {{ 'disabled' if applications.page == applications.pages else '' }}">
+                    <a class="page-link" href="{{ url_for('admin_driving_license', page=applications.next_num, status=request.args.get('status', 'all'), date_from=request.args.get('date_from'), date_to=request.args.get('date_to')) if applications.has_next else '#' }}">Next</a>
+                </li>
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

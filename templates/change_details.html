@@ -1,0 +1,260 @@
+{% extends "layout.html" %}
+
+{% block title %} - Change Details{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-info text-white">
+        <h4 class="mb-0"><i class="fas fa-edit me-2"></i>Change Address/Contact Details</h4>
+    </div>
+    <div class="card-body">
+        {% if show_step == 1 %}
+        <!-- Step 1: License Verification Form -->
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i> Please enter your driving license number to fetch your current details.
+        </div>
+        
+        <form method="POST" action="">
+            {{ fetch_form.hidden_tag() }}
+            
+            <div class="mb-3">
+                <label for="license_number" class="form-label">{{ fetch_form.license_number.label }}</label>
+                {{ fetch_form.license_number(class="form-control", id="license_number", placeholder="Enter your driving license number") }}
+                {% if fetch_form.license_number.errors %}
+                <div class="invalid-feedback d-block">
+                    {% for error in fetch_form.license_number.errors %}
+                    <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Cancel</a>
+                {{ fetch_form.fetch(class="btn btn-info") }}
+            </div>
+        </form>
+        
+        {% elif show_step == 2 %}
+        <!-- Step 2: Details Change Form -->
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle me-2"></i> License details fetched successfully. Please select the information you want to update.
+        </div>
+        
+        <!-- License Info Card -->
+        <div class="card mb-4 bg-light">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-id-card me-2"></i>License Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>License Number:</strong> {{ license_data.number }}</p>
+                        <p><strong>License Type:</strong> {{ license_data.type }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Issue Date:</strong> {{ license_data.issue_date }}</p>
+                        <p><strong>Expiry Date:</strong> {{ license_data.expiry_date }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Current Details Card -->
+        <div class="card mb-4 bg-light">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-user me-2"></i>Current Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Name:</strong> {{ user_details.name }}</p>
+                        <p><strong>Mobile:</strong> {{ user_details.mobile }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Address:</strong> {{ user_details.address }}</p>
+                        <p><strong>City/State/PIN:</strong> {{ user_details.city }}, {{ user_details.state }}, {{ user_details.pincode }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <form method="POST" action="" enctype="multipart/form-data">
+            {{ change_form.hidden_tag() }}
+            
+            <!-- Hidden fields to store data -->
+            {{ change_form.license_number }}
+            {{ change_form.current_address }}
+            {{ change_form.current_pincode }}
+            {{ change_form.current_city }}
+            {{ change_form.current_state }}
+            {{ change_form.current_mobile }}
+            
+            <!-- Choose what to update -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Select Information to Update</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-3">
+                        {{ change_form.update_address(class="form-check-input", id="update_address") }}
+                        <label class="form-check-label" for="update_address">
+                            <strong>{{ change_form.update_address.label }}</strong>
+                        </label>
+                    </div>
+                    
+                    <div class="form-check mb-3">
+                        {{ change_form.update_contact(class="form-check-input", id="update_contact") }}
+                        <label class="form-check-label" for="update_contact">
+                            <strong>{{ change_form.update_contact.label }}</strong>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Address Update Section -->
+            <div class="card mb-4 address-update-section">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-home me-2"></i>New Address Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="address" class="form-label">{{ change_form.address.label }}</label>
+                        {{ change_form.address(class="form-control", id="address", rows=2, placeholder="Enter your new address") }}
+                        {% if change_form.address.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in change_form.address.errors %}
+                            <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="pincode" class="form-label">{{ change_form.pincode.label }}</label>
+                            {{ change_form.pincode(class="form-control", id="pincode", placeholder="Enter your new PIN code") }}
+                            {% if change_form.pincode.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in change_form.pincode.errors %}
+                                <span>{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4">
+                            <label for="city" class="form-label">{{ change_form.city.label }}</label>
+                            {{ change_form.city(class="form-control", id="city", placeholder="Enter your new city") }}
+                            {% if change_form.city.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in change_form.city.errors %}
+                                <span>{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4">
+                            <label for="state" class="form-label">{{ change_form.state.label }}</label>
+                            {{ change_form.state(class="form-control", id="state", placeholder="Enter your new state") }}
+                            {% if change_form.state.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in change_form.state.errors %}
+                                <span>{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="address_proof" class="form-label">{{ change_form.address_proof.label }}</label>
+                        {{ change_form.address_proof(class="form-control", id="address_proof") }}
+                        <small class="text-muted">Upload a document that proves your new address (Utility bill, rental agreement, bank statement, etc.)</small>
+                        {% if change_form.address_proof.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in change_form.address_proof.errors %}
+                            <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Update Section -->
+            <div class="card mb-4 contact-update-section">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-phone me-2"></i>New Contact Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="mobile" class="form-label">{{ change_form.mobile.label }}</label>
+                        {{ change_form.mobile(class="form-control", id="mobile", placeholder="Enter your new mobile number") }}
+                        {% if change_form.mobile.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in change_form.mobile.errors %}
+                            <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="identity_proof" class="form-label">{{ change_form.identity_proof.label }}</label>
+                        {{ change_form.identity_proof(class="form-control", id="identity_proof") }}
+                        <small class="text-muted">Upload a document that proves your identity (Aadhar card, PAN card, passport, etc.)</small>
+                        {% if change_form.identity_proof.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in change_form.identity_proof.errors %}
+                            <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-warning">
+                <h6><i class="fas fa-exclamation-triangle me-2"></i>Important Notes:</h6>
+                <ul class="mb-0">
+                    <li>Update only the fields you want to change. Leave others blank to keep current values.</li>
+                    <li>Address change requires address proof document (utility bill, rental agreement, etc.).</li>
+                    <li>Mobile number change requires identity proof document (Aadhar, PAN, etc.).</li>
+                    <li>Your updated details will be verified and reflected within 24-48 hours.</li>
+                    <li>Make sure to update your address in all your important documents.</li>
+                </ul>
+            </div>
+            
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{{ url_for('change_details') }}" class="btn btn-outline-secondary">Back</a>
+                {{ change_form.submit(class="btn btn-info") }}
+            </div>
+        </form>
+        
+        <script>
+            // Toggle address and contact sections based on checkboxes
+            document.addEventListener('DOMContentLoaded', function() {
+                const updateAddressCheckbox = document.getElementById('update_address');
+                const updateContactCheckbox = document.getElementById('update_contact');
+                const addressSection = document.querySelector('.address-update-section');
+                const contactSection = document.querySelector('.contact-update-section');
+                
+                // Initial state
+                addressSection.style.display = updateAddressCheckbox.checked ? 'block' : 'none';
+                contactSection.style.display = updateContactCheckbox.checked ? 'block' : 'none';
+                
+                // Toggle address section
+                updateAddressCheckbox.addEventListener('change', function() {
+                    addressSection.style.display = this.checked ? 'block' : 'none';
+                });
+                
+                // Toggle contact section
+                updateContactCheckbox.addEventListener('change', function() {
+                    contactSection.style.display = this.checked ? 'block' : 'none';
+                });
+            });
+        </script>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
